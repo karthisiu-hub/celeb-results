@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Celebrity Recent Activity</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 30px;
+    }
+    .box {
+      background: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 { color: #38bdf8; }
+    pre {
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Latest Celebrity Update</h1>
+    <pre id="result">Loading...</pre>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("result");
+    document.getElementById("result").innerText =
+      result ? decodeURIComponent(result) : "No data found.";
+  </script>
+</body>
+</html>
